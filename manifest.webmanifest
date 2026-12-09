@@ -1,0 +1,19 @@
+{
+  "name": "Lớp học Robot – Sutin, Nho",
+  "short_name": "Lớp học Robot",
+  "description": "Hai robot trợ lý học tập cho bé: Sutin lớp 6 và Nho lớp 2: hát, ngoại ngữ, toán, tiếng Việt, khoa học, tin học, công nghệ, đố vui, kể chuyện, dạy làm người.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffd9a0",
+  "theme_color": "#ffb84d",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

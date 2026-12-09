@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#ffb84d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lớp học Robot">
+  <meta name="description" content="Sutin (lớp 6) và Nho (lớp 2) – hai robot trợ lý học tập cho bé. Gọi tên là robot xuất hiện, trò chuyện bằng giọng nói tiếng Việt (cần Internet).">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Lớp học Robot – Sutin, Nho</title>
+</head>
+<body>
+<div id="app">
+  <div class="room" aria-hidden="true">
+    <div class="bunting"></div>
+    <div class="win"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div></div>
+    <div class="clock"><i class="h"></i><i class="m"></i></div>
+    <div class="shelf"><span class="bk b1"></span><span class="bk b2"></span><span class="bk b3"></span><span class="bk b4"></span><span class="plant">🪴</span></div>
+    <div class="poster p1">ABC</div>
+    <div class="poster p2">123</div>
+    <div class="floor"></div>
+  </div>
+
+  <header id="top">
+    <div class="brand">🏫 Lớp học Robot</div>
+    <nav id="chars" aria-label="Chọn robot"></nav>
+    <div class="right">
+      <span id="net" class="pill">…</span>
+      <span id="stars" class="pill star" title="Sao thưởng">⭐ <b id="starN">0</b></span>
+      <button id="btnKb" class="icon" aria-label="Bàn phím và nút bấm dự phòng" title="Bàn phím / nút bấm">⌨️</button>
+      <button id="btnSet" class="icon" aria-label="Cài đặt">⚙️</button>
+    </div>
+  </header>
+
+  <main id="mid">
+    <section id="board" aria-live="polite">
+      <div class="board-frame">
+        <div id="boardInner"></div>
+        <div class="tray"></div>
+      </div>
+      <div id="heard"></div>
+    </section>
+    <section id="stage">
+      <div class="rug"></div>
+      <div id="bench" aria-hidden="true"></div>
+      <div id="robotWrap" class="gone"><div id="robot"></div></div>
+    </section>
+  </main>
+
+  <footer id="panel">
+    <div id="caption" aria-live="polite"></div>
+    <div id="hands">
+      <div id="orb" class="off" aria-label="Micro đang lắng nghe"><i></i><i></i><i></i><span id="orbIc">🎤</span></div>
+      <div id="orbTxt">Đang chuẩn bị micro…</div>
+    </div>
+    <div id="manual">
+      <div id="quick"></div>
+      <div id="modes" role="list"></div>
+      <form id="form" autocomplete="off">
+        <input id="txt" type="text" placeholder="Gõ: “Sutin ơi”, “kể chuyện”, “3 cộng 5”…" enterkeyhint="send" aria-label="Nhập câu hỏi">
+        <button id="mic" type="button" class="mic" aria-label="Bật hoặc tắt micro"><span>🎤</span></button>
+        <button id="send" type="submit" class="send" aria-label="Gửi">➤</button>
+      </form>
+    </div>
+    <div id="toast" role="status"></div>
+  </footer>
+
+  <div id="start" class="overlay hidden">
+    <div class="card">
+      <h1>Lớp học Robot</h1>
+      <p class="sub" id="startSub">Chạm vào màn hình một lần để mở loa và micro.</p>
+      <div id="pick"></div>
+      <p class="hint">Sau đó chỉ cần gọi tên: <b>“Sutin ơi”</b>, <b>“Nho ơi”</b> 🎤</p>
+      <button id="btnGo" class="btn primary big" type="button">👋 Bắt đầu</button>
+    </div>
+  </div>
+
+  <div id="settings" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Cài đặt">
+    <div class="card set">
+      <h2>⚙️ Cài đặt</h2>
+      <div class="status" id="aiStatus"></div>
+      <p class="tiny">Khi mạng yếu hoặc hết lượt AI, robot tự chuyển sang giọng và bài học có sẵn trên thiết bị.</p>
+      
+      <label class="col"><span>Khóa Google API cá nhân (không bắt buộc nếu máy chủ đã có khóa)</span>
+        <input type="password" id="sKey" placeholder="Dán khóa từ aistudio.google.com/apikey" autocomplete="off"></label>
+      <label class="col"><span>Mô hình trò chuyện</span><input type="text" id="sChat" placeholder="gemini-3.5-flash-lite"></label>
+      <label class="col"><span>Mô hình giọng nói</span><input type="text" id="sTts" placeholder="gemini-3.8-flash-lite-tts"></label>
+      <div class="col"><span>Giọng của từng robot (bấm ▶ để nghe thử; kéo “độ cao giọng” lên để giống bé hơn)</span>
+        <div class="vrow"><b>Sutin</b><select id="vSutin"></select><button type="button" class="btn sm" data-t="sutin">▶</button></div>
+        <div class="vrow sub"><span>Độ cao giọng</span><input type="range" id="pSutin" min="0.9" max="1.4" step="0.01"><em id="pSutinV">1.04</em></div>
+        <div class="vrow"><b>Nho</b><select id="vNho"></select><button type="button" class="btn sm" data-t="nho">▶</button></div>
+        <div class="vrow sub"><span>Độ cao giọng</span><input type="range" id="pNho" min="0.9" max="1.4" step="0.01"><em id="pNhoV">1.20</em></div>
+      </div>
+      <label class="col"><span>Độ nhạy micro: <b id="sSensV">1.0</b> (tăng nếu bé nói nhỏ, giảm nếu phòng ồn)</span><input type="range" id="sSens" min="0.5" max="2.5" step="0.1" value="1"></label>
+      <label class="row"><span>Robot tự đi nghỉ khi bé im lặng lâu</span><input type="checkbox" id="sSleep"></label>
+      <div class="row btns">
+        <button id="btnDiag" class="btn">🩺 Kiểm tra AI và giọng</button>
+        <button id="btnInstall" class="btn hidden">📲 Cài app lên máy</button>
+        <button id="btnClose" class="btn primary">Xong</button>
+      </div>
+      <pre id="diag" class="diag hidden"></pre>
+      <p class="tiny" id="iosHint"></p>
+      <p class="tiny">🔒 Lời nói của bé được gửi tới Google để nhận diện và trả lời. Khóa API cá nhân chỉ lưu trên thiết bị này. Không nói thông tin riêng tư (tên đầy đủ, địa chỉ, số điện thoại).</p>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="curriculum.js"></script>
+<script src="robot.js"></script>
+<script src="ai.js"></script>
+<script src="voice.js"></script>
+<script src="music.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
