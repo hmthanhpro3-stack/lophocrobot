@@ -190,8 +190,16 @@ body.kb #chars{display:flex}
 .vrow.sub span{width:92px;flex:0 0 auto}.vrow.sub input{flex:1;min-width:0}.vrow.sub em{width:38px;text-align:right;font-style:normal}
 .diag{white-space:pre-wrap;background:#2b2118;color:#ffe9c2;border-radius:12px;padding:10px 12px;font:600 12px/1.45 ui-monospace,Menlo,Consolas,monospace;max-height:34vh;overflow:auto;margin:8px 0}
 
-#bgPhoto{position:absolute;inset:0;background:center 22%/cover no-repeat;opacity:0;transition:opacity .5s}
-.room.has-bg #bgPhoto{opacity:1}
-.room.has-bg::before,.room.has-bg .bunting,.room.has-bg .win,.room.has-bg .clock,.room.has-bg .shelf,.room.has-bg .poster,.room.has-bg .floor{display:none}
-.room.has-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%,rgba(0,0,0,.12));pointer-events:none}
+.room{--pw:clamp(78px,min(22vw,17vh),170px)}
+.col{position:absolute;top:33%;display:flex;flex-direction:column;gap:12px;width:var(--pw);z-index:1}
+.col.l{left:3%}.col.r{right:3%}
+.pic{margin:0;background:#fff;border:5px solid #c58a4a;border-radius:6px;box-shadow:0 4px 0 #9a6530,0 9px 10px #0003;overflow:hidden;position:relative}
+.pic svg{display:block;width:100%;height:auto}
+.d-photo{aspect-ratio:3/4;display:none}
+.room.has-bg .d-photo{display:block}
+#bgPhoto{position:absolute;inset:0;background:center 25%/cover no-repeat}
 .bgrow .btn{margin-left:4px;padding:6px 9px}
+@media (min-aspect-ratio: 11/10){
+  .col.l{left:44%;top:9%}.col.l .d-geo{display:none}
+  .col.r{top:9%}.col.r .d-prof{display:none}
+}
