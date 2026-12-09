@@ -189,3 +189,9 @@ body.kb #chars{display:flex}
 .vrow.sub{margin-top:2px;font-weight:700;font-size:12.5px}
 .vrow.sub span{width:92px;flex:0 0 auto}.vrow.sub input{flex:1;min-width:0}.vrow.sub em{width:38px;text-align:right;font-style:normal}
 .diag{white-space:pre-wrap;background:#2b2118;color:#ffe9c2;border-radius:12px;padding:10px 12px;font:600 12px/1.45 ui-monospace,Menlo,Consolas,monospace;max-height:34vh;overflow:auto;margin:8px 0}
+
+#bgPhoto{position:absolute;inset:0;background:center 22%/cover no-repeat;opacity:0;transition:opacity .5s}
+.room.has-bg #bgPhoto{opacity:1}
+.room.has-bg::before,.room.has-bg .bunting,.room.has-bg .win,.room.has-bg .clock,.room.has-bg .shelf,.room.has-bg .poster,.room.has-bg .floor{display:none}
+.room.has-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%,rgba(0,0,0,.12));pointer-events:none}
+.bgrow .btn{margin-left:4px;padding:6px 9px}

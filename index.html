@@ -18,6 +18,7 @@
 <body>
 <div id="app">
   <div class="room" aria-hidden="true">
+    <div id="bgPhoto"></div>
     <div class="bunting"></div>
     <div class="win"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div></div>
     <div class="clock"><i class="h"></i><i class="m"></i></div>
@@ -100,6 +101,9 @@
       <label class="col"><span>Độ nhạy micro: <b id="sSensV">1.0</b> (tăng nếu bé nói nhỏ, giảm nếu phòng ồn)</span><input type="range" id="sSens" min="0.5" max="2.5" step="0.1" value="1"></label>
       <label class="row"><span>Robot tự đi nghỉ khi bé im lặng lâu</span><input type="checkbox" id="sSleep"></label>
       <div class="row btns">
+        <div class="vrow bgrow"><b>Ảnh nền</b><button type="button" class="btn sm" id="bgPick">Chọn ảnh</button><button type="button" class="btn sm" id="bgDef">Ảnh mặc định</button><button type="button" class="btn sm" id="bgOff">Bỏ ảnh</button></div>
+        <input type="file" id="bgFile" accept="image/*" hidden>
+        <p class="tiny">Ảnh bạn chọn chỉ lưu trên máy này, không tải lên mạng.</p>
         <button id="btnDiag" class="btn">🩺 Kiểm tra AI và giọng</button>
         <button id="btnInstall" class="btn hidden">📲 Cài app lên máy</button>
         <button id="btnClose" class="btn primary">Xong</button>

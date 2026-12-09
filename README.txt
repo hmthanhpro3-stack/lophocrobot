@@ -19,3 +19,7 @@ Hết lượt AI hoặc mạng yếu: robot tự dùng bài học và giọng c�
 
 BÀI HÁT RIÊNG
 Xem songs/README.txt.
+
+ẢNH NỀN
+- bg.jpg ở thư mục gốc là ảnh nền mặc định. Muốn bỏ: xóa bg.jpg, hoặc bấm ⚙️ -> "Bỏ ảnh".
+- ⚙️ -> "Chọn ảnh": chọn ảnh khác từ máy, chỉ lưu trên máy đó, không tải lên mạng.

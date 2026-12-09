@@ -329,6 +329,24 @@
   }
   Voice.on({ state: s => { hearing = s === 'hearing'; refreshOrb(); }, level: v => orb.style.setProperty('--lv', v.toFixed(2)), utter: onUtter });
 
+  /* ---------- ảnh nền lớp học: ảnh mặc định bg.jpg hoặc ảnh riêng lưu trên máy ---------- */
+  const room = $('.room'), bgEl = $('#bgPhoto');
+  function setBg(url) { if (url) { bgEl.style.backgroundImage = `url("${url}")`; room.classList.add('has-bg'); } else { room.classList.remove('has-bg'); bgEl.style.backgroundImage = ''; } }
+  function applyBg() {
+    let mode = cfg.bg || 'default';
+    if (mode === 'none') return setBg('');
+    if (mode === 'custom') { let d = ''; try { d = localStorage.getItem('rl_bg_img') || ''; } catch (e) { /* bỏ qua */ } if (d) return setBg(d); mode = 'default'; }
+    const im = new Image(); im.onload = () => setBg('bg.jpg'); im.onerror = () => setBg(''); im.src = 'bg.jpg';
+  }
+  function pickBg(file) {
+    if (!file) return; const fr = new FileReader();
+    fr.onload = () => { const im = new Image(); im.onload = () => {
+      const k = Math.min(1, 1100 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); const url = c.toDataURL('image/jpeg', .8);
+      try { localStorage.setItem('rl_bg_img', url); cfg.bg = 'custom'; save(); applyBg(); toast('Đã đặt ảnh nền.', 2500); } catch (e) { toast('Ảnh quá lớn để lưu trên máy này. Hãy chọn ảnh nhỏ hơn.', 4500); }
+    }; im.onerror = () => toast('Không đọc được ảnh này.', 3500); im.src = fr.result; };
+    fr.readAsDataURL(file);
+  }
   /* ---------- khởi động ---------- */
   function showSplash(msg) { if (msg) $('#startSub').textContent = msg; $('#start').classList.remove('hidden'); }
   let beginP = null;
@@ -392,6 +410,10 @@
         if (r.wav) { box.textContent += '\n🔊 Đang phát thử giọng…'; const buf = await Voice.decode(r.wav); await Voice.playBuffer(buf, cfg.pitch.nho || 1); }
       } catch (e) { box.textContent += '\n❌ ' + (e.message || e); } finally { btn.disabled = false; updateNet(); fillSettings(); }
     });
+    $('#bgPick').addEventListener('click', () => $('#bgFile').click());
+    $('#bgFile').addEventListener('change', e => { pickBg(e.target.files[0]); e.target.value = ''; });
+    $('#bgDef').addEventListener('click', () => { cfg.bg = 'default'; save(); applyBg(); });
+    $('#bgOff').addEventListener('click', () => { cfg.bg = 'none'; save(); applyBg(); });
     $('#btnInstall').addEventListener('click', async () => { if (deferredInstall) { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; $('#btnInstall').classList.add('hidden'); } });
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; $('#btnInstall').classList.remove('hidden'); });
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -440,7 +462,7 @@
   }, 5000);
 
   async function boot() {
-    Voice.V.sens = cfg.sens; build(); bindSettings(); bindParallax(); showIdle(); refreshOrb(); bindFirstTap();
+    Voice.V.sens = cfg.sens; build(); applyBg(); bindSettings(); bindParallax(); showIdle(); refreshOrb(); bindFirstTap();
     await AI.detect(cfg); updateNet(); showIdle(); refreshOrb();
     if (!ready()) toast('Chưa có khóa Google: robot dùng giọng thiết bị. Bấm ⚙️ để thêm khóa.', 6000);
     begin(false);
